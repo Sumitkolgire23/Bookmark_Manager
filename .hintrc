@@ -1,0 +1,14 @@
+{
+  "extends": [
+    "development",
+    "htmlhint:recommended"
+  ],
+  "rules": {
+    "select-name": false,
+    "title-require": false,
+    "attr-name-style": false,
+    "id-class-style": false,
+    "doctype-first": false,
+    "space-tab-mixed-disabled": false
+  }
+}
