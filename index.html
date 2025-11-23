@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Bookmark Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">🔖</span>
+                <span class="logo-text">AI Bookmarks</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <span class="toggle-icon">☰</span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#bookmarks" class="nav-item" data-page="bookmarks">
+                <span class="nav-icon">🔖</span>
+                <span class="nav-text">Bookmarks</span>
+            </a>
+            <a href="#documents" class="nav-item" data-page="documents">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+            <a href="#search" class="nav-item" data-page="search">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-text">Search</span>
+            </a>
+            <a href="#settings" class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn btn--primary btn--full-width" id="quickAddBtn">
+                <span>⚡</span> Quick Add
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <span>☰</span>
+                </button>
+                <div class="search-bar">
+                    <input type="text" id="globalSearch" placeholder="Search bookmarks and documents..." class="form-control">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Page Container -->
+        <div class="page-container">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p class="page-subtitle">Welcome back! Here's your overview.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--color-bg-1);">🔖</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalBookmarks">0</div>
+                            <div class="stat-label">Total Bookmarks</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--color-bg-2);">📄</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalDocuments">0</div>
+                            <div class="stat-label">Total Documents</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--color-bg-3);">📁</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalCategories">0</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--color-bg-4);">⭐</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="recentActivity">0</div>
+                            <div class="stat-label">Recent Activity</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <section class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Recent Bookmarks</h2>
+                            <a href="#bookmarks" class="link-button">View All →</a>
+                        </div>
+                        <div id="recentBookmarks" class="bookmarks-grid"></div>
+                    </section>
+
+                    <section class="dashboard-section">
+                        <div class="section-header">
+                            <h2>AI Suggestions</h2>
+                        </div>
+                        <div class="ai-suggestions">
+                            <div class="suggestion-card">
+                                <div class="suggestion-icon">💡</div>
+                                <div class="suggestion-content">
+                                    <h3>Organize your bookmarks</h3>
+                                    <p>You have 3 uncategorized bookmarks. Let AI help you organize them!</p>
+                                    <button class="btn btn--sm btn--primary">Auto-categorize</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Bookmarks Page -->
+            <div id="bookmarksPage" class="page">
+                <div class="page-header">
+                    <div>
+                        <h1>Bookmarks</h1>
+                        <p class="page-subtitle">Manage your saved links</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn--secondary" id="toggleViewBtn">
+                            <span id="viewIcon">📱</span> <span id="viewText">Grid View</span>
+                        </button>
+                        <button class="btn btn--primary" id="addBookmarkBtn">
+                            <span>+</span> Add Bookmark
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content-layout">
+                    <aside class="filters-sidebar">
+                        <h3>Filters</h3>
+                        <div class="filter-group">
+                            <label class="filter-label">Category</label>
+                            <select id="categoryFilter" class="form-control">
+                                <option value="all">All Categories</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Sort By</label>
+                            <select id="sortFilter" class="form-control">
+                                <option value="recent">Most Recent</option>
+                                <option value="alphabetical">Alphabetical</option>
+                                <option value="visited">Most Visited</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Tags</label>
+                            <div id="tagFilters" class="tag-filters"></div>
+                        </div>
+                    </aside>
+
+                    <div class="content-main">
+                        <div id="bookmarksList" class="bookmarks-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Page -->
+            <div id="documentsPage" class="page">
+                <div class="page-header">
+                    <div>
+                        <h1>Documents</h1>
+                        <p class="page-subtitle">Your document library</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn--primary" id="uploadDocBtn">
+                            <span>⬆️</span> Upload Document
+                        </button>
+                    </div>
+                </div>
+
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drag and drop files here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" multiple hidden>
+                </div>
+
+                <div class="document-filters">
+                    <button class="filter-btn active" data-type="all">All</button>
+                    <button class="filter-btn" data-type="pdf">PDF</button>
+                    <button class="filter-btn" data-type="docx">DOCX</button>
+                    <button class="filter-btn" data-type="txt">TXT</button>
+                    <button class="filter-btn" data-type="image">Images</button>
+                </div>
+
+                <div id="documentsList" class="documents-grid"></div>
+            </div>
+
+            <!-- Search Page -->
+            <div id="searchPage" class="page">
+                <div class="page-header">
+                    <h1>Search</h1>
+                    <p class="page-subtitle">Find anything in your collection</p>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="mainSearchInput" placeholder="Search for bookmarks, documents, or ask AI..." class="form-control search-input-large">
+                        <button class="btn btn--primary search-btn" id="searchBtn">Search</button>
+                    </div>
+
+                    <div class="search-modes">
+                        <button class="mode-btn active" data-mode="semantic">
+                            <span>🤖</span> AI Semantic Search
+                        </button>
+                        <button class="mode-btn" data-mode="keyword">
+                            <span>🔤</span> Keyword Search
+                        </button>
+                    </div>
+
+                    <div class="search-filters">
+                        <select id="searchTypeFilter" class="form-control">
+                            <option value="all">All Content</option>
+                            <option value="bookmarks">Bookmarks Only</option>
+                            <option value="documents">Documents Only</option>
+                        </select>
+                        <select id="searchCategoryFilter" class="form-control">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settingsPage" class="page">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p class="page-subtitle">Customize your experience</p>
+                </div>
+
+                <div class="settings-sections">
+                    <section class="settings-section card">
+                        <h2>General Settings</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Theme</label>
+                                <p>Choose your preferred color theme</p>
+                            </div>
+                            <select id="themeSelect" class="form-control">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Default View</label>
+                                <p>Choose default bookmark view</p>
+                            </div>
+                            <select id="defaultViewSelect" class="form-control">
+                                <option value="grid">Grid View</option>
+                                <option value="list">List View</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <section class="settings-section card">
+                        <h2>AI Settings</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Auto-categorization</label>
+                                <p>Automatically suggest categories for new bookmarks</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="autoCategorize" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Auto-summarization</label>
+                                <p>Generate AI summaries for bookmarks</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="autoSummarize" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="settings-section card">
+                        <h2>Categories</h2>
+                        <div id="categoriesList" class="categories-list"></div>
+                        <button class="btn btn--secondary" id="addCategoryBtn">
+                            <span>+</span> Add Category
+                        </button>
+                    </section>
+
+                    <section class="settings-section card">
+                        <h2>Data Management</h2>
+                        <div class="data-actions">
+                            <button class="btn btn--secondary" id="exportDataBtn">
+                                <span>⬇️</span> Export All Data
+                            </button>
+                            <button class="btn btn--secondary" id="importDataBtn">
+                                <span>⬆️</span> Import Data
+                            </button>
+                            <button class="btn btn--outline" id="clearDataBtn" style="color: var(--color-error); border-color: var(--color-error);">
+                                <span>🗑️</span> Clear All Data
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quick Add Modal -->
+    <div class="modal" id="quickAddModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h2>Quick Add Bookmark</h2>
+                <button class="modal-close" data-modal="quickAddModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">URL *</label>
+                    <input type="url" id="quickUrl" class="form-control" placeholder="https://example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Note (Optional)</label>
+                    <textarea id="quickNote" class="form-control" rows="2" placeholder="Add a quick note..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" data-modal="quickAddModal">Cancel</button>
+                <button class="btn btn--primary" id="quickSaveBtn">Save with AI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Bookmark Modal -->
+    <div class="modal" id="bookmarkModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="bookmarkModalTitle">Add Bookmark</h2>
+                <button class="modal-close" data-modal="bookmarkModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">URL *</label>
+                    <input type="url" id="bookmarkUrl" class="form-control" placeholder="https://example.com" required>
+                    <button class="btn btn--sm btn--secondary" id="aiAnalyzeBtn" style="margin-top: 8px;">
+                        <span>🤖</span> AI Analyze
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="bookmarkTitle" class="form-control" placeholder="Bookmark title">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="bookmarkDescription" class="form-control" rows="3" placeholder="Add a description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="bookmarkCategory" class="form-control">
+                        <option value="">Select a category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tags</label>
+                    <input type="text" id="bookmarkTags" class="form-control" placeholder="Enter tags separated by commas">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" data-modal="bookmarkModal">Cancel</button>
+                <button class="btn btn--primary" id="saveBookmarkBtn">Save Bookmark</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h2>Add Category</h2>
+                <button class="modal-close" data-modal="categoryModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Category Name *</label>
+                    <input type="text" id="categoryName" class="form-control" placeholder="e.g., Work" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Icon</label>
+                    <input type="text" id="categoryIcon" class="form-control" placeholder="e.g., 💼" maxlength="2">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Color</label>
+                    <div class="color-picker">
+                        <button class="color-option" data-color="#3b82f6" style="background: #3b82f6;"></button>
+                        <button class="color-option" data-color="#ec4899" style="background: #ec4899;"></button>
+                        <button class="color-option" data-color="#10b981" style="background: #10b981;"></button>
+                        <button class="color-option" data-color="#f59e0b" style="background: #f59e0b;"></button>
+                        <button class="color-option" data-color="#8b5cf6" style="background: #8b5cf6;"></button>
+                        <button class="color-option" data-color="#ef4444" style="background: #ef4444;"></button>
+                    </div>
+                    <input type="hidden" id="categoryColor" value="#3b82f6">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" data-modal="categoryModal">Cancel</button>
+                <button class="btn btn--primary" id="saveCategoryBtn">Add Category</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
